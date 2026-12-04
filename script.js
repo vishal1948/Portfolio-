@@ -4,43 +4,39 @@ $(function () {
   const PROJECTS = [
     {
       title: "3-2-1 Challenge",
-      desc: "A daily/weekly/monthly goal tracker with a history table, built as my capstone. Deployed live with Render + Neon Postgres.",
-      tags: ["Express", "EJS", "jQuery", "PostgreSQL", "Render", "Neon"],
+      desc: "My capstone: a daily, weekly and monthly goal tracker with accounts, sessions and a history table. Deployed live with Render and Neon Postgres.",
+      tags: ["Express", "EJS", "jQuery", "PostgreSQL", "bcrypt", "Render"],
       status: "live",
-      link: "https://three-2-1-challenge.onrender.com/"
+      link: "https://three-2-1-challenge.onrender.com/",
+      note: "free hosting: the first load can take ~30s"
     },
     {
       title: "Simon Game",
-      desc: "The classic memory game, built from scratch with vanilla JS and jQuery — event listeners, sound, and sequence logic, self-guided with hints only.",
+      desc: "The classic memory game, built from scratch with vanilla JS and jQuery: event listeners, sound and sequence logic, worked out with hints only.",
       tags: ["JavaScript", "jQuery", "CSS"],
       status: "live",
-      link: "https://vishal1948.github.io/Simon-Game/"
+      link: "https://vishal1948.github.io/Simon-Game/",
+      img: "assets/shots/simon.webp",
+      demo: true
     }
-    // {
-    //   title: "Task API",
-    //   desc: "A REST API for managing tasks — routing, middleware, and JWT-based auth, built to actually understand the Express request pipeline, not just copy it.",
-    //   tags: ["Node.js", "Express", "JWT", "REST"],
-    //   status: "live",
-    //   link: "https://three-2-1-challenge.onrender.com/"
-    // }
-    // {
-    //   title: "Country Capital Quiz",
-    //   desc: "A quiz app backed by PostgreSQL, working around a real pre-existing schema quirk instead of a clean textbook database.",
-    //   tags: ["Node.js", "PostgreSQL", "pgAdmin"],
-    //   status: "course",
-    //   link: "#"
-    // }
   ];
-
-
 
   const $grid = $("#projectGrid");
   PROJECTS.forEach((p, i) => {
     const idx = String(i + 1).padStart(2, "0");
     const statusClass = p.status === "live" ? "project__status--live" : "project__status--course";
     const statusLabel = p.status === "live" ? "● deployed" : "○ course build";
-    const $card = $(`
-      <article class="project reveal">
+    const media = p.img
+      ? `<button class="project__shot" type="button" data-demo="${p.link}" data-demo-title="${p.title}" aria-label="Open ${p.title}">
+           <img src="${p.img}" alt="${p.title} screenshot" loading="lazy" width="1200" height="750">
+         </button>`
+      : "";
+    const action = p.demo
+      ? `<button class="project__link" type="button" data-demo="${p.link}" data-demo-title="${p.title}">play it here →</button>`
+      : `<a class="project__link" href="${p.link}" target="_blank" rel="noopener">view project →</a>`;
+    $grid.append(`
+      <article class="project">
+        ${media}
         <div class="project__top">
           <span class="project__index">${idx}</span>
           <span class="project__status ${statusClass}">${statusLabel}</span>
@@ -48,11 +44,41 @@ $(function () {
         <h3>${p.title}</h3>
         <p>${p.desc}</p>
         <ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
-        <a class="project__link" href="${p.link}" target="_blank" rel="noopener">view project →</a>
+        ${action}
+        ${p.note ? `<p class="project__note">${p.note}</p>` : ""}
       </article>
     `);
-    $grid.append($card);
   });
+
+  /* ---------- LIVE DEMO VIEWER ---------- */
+  const demoDialog = document.getElementById("demoDialog");
+  const $demoFrame = $("#demoFrame");
+
+  function openDemo(url, title) {
+    // On phones a desktop app in a small frame is cramped: open it full screen instead
+    if (window.innerWidth < 720 || typeof demoDialog.showModal !== "function") {
+      window.open(url, "_blank", "noopener");
+      return;
+    }
+    $("#demoTitle").text(title || "live demo");
+    $("#demoOpen").attr("href", url);
+    $(".demo__loading").show();
+    $demoFrame.attr("src", url);
+    demoDialog.showModal();
+    document.body.classList.add("no-scroll");
+  }
+
+  $demoFrame.on("load", () => $(".demo__loading").hide());
+  $(demoDialog).on("close", () => {
+    $demoFrame.attr("src", "about:blank");
+    document.body.classList.remove("no-scroll");
+  });
+  $(document).on("click", "[data-demo]", function () {
+    openDemo(this.dataset.demo, this.dataset.demoTitle);
+  });
+  $("#demoClose").on("click", () => demoDialog.close());
+  // a click on the dark backdrop closes it
+  $(demoDialog).on("click", (e) => { if (e.target === demoDialog) demoDialog.close(); });
 
   /* ---------- MOBILE NAV ---------- */
   const nav = document.getElementById("nav");
@@ -112,11 +138,8 @@ $(function () {
   onScrollSpy();
 
   /* ---------- SCROLL REVEAL ---------- */
-  function addRevealClass() {
-    $(".section__head, .commit, .freelance__card, .stackgroup, .contact__form")
-      .addClass("reveal");
-  }
-  addRevealClass();
+  $(".section__head, .app, .howbuilt, .freelance__card, .project, .commit, .stackgroup, .contact__grid")
+    .addClass("reveal");
 
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -125,21 +148,18 @@ $(function () {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
 
-  // observe after project cards are appended too
-  setTimeout(() => {
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-  }, 0);
+  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-  /* ---------- TERMINAL TYPING EFFECT ---------- */
+  /* ---------- HERO TYPING EFFECT ---------- */
   const $typedLine = $("#typedLine");
-  const fullText = $typedLine.text().trim();
+  const fullText = Array.from($typedLine.text().trim()); // Array.from keeps the emoji in one piece
   $typedLine.text("");
   let charIndex = 0;
   function typeHero() {
     if (charIndex <= fullText.length) {
-      $typedLine.text(fullText.slice(0, charIndex));
+      $typedLine.text(fullText.slice(0, charIndex).join(""));
       charIndex++;
       setTimeout(typeHero, 45);
     }
@@ -148,7 +168,9 @@ $(function () {
 
   /* ---------- SMOOTH SCROLL ---------- */
   $('a[href^="#"]').on("click", function (e) {
-    const target = $(this.getAttribute("href"));
+    const href = this.getAttribute("href");
+    if (href.length < 2) return;
+    const target = $(href);
     if (target.length) {
       e.preventDefault();
       $("html, body").animate({ scrollTop: target.offset().top - 70 }, 500);
@@ -161,51 +183,37 @@ $(function () {
   });
 
   /* ---------- CONTACT FORM (Formspree AJAX submit) ---------- */
-$("#contactForm").on("submit", function (e) {
-  e.preventDefault();
+  $("#contactForm").on("submit", function (e) {
+    e.preventDefault();
 
-  const $form = $(this);
-  const $status = $("#contactStatus");
-  const name = $("#name").val().trim();
+    const $form = $(this);
+    const $status = $("#contactStatus");
+    const name = $("#name").val().trim();
 
-  if (!name) return;
+    if (!name) return;
 
-  $status.text("Sending…");
+    $status.text("Sending…");
 
-  $.ajax({
-    url: $form.attr("action"),   // your Formspree endpoint, e.g. https://formspree.io/f/xxxxxxx
-    method: "POST",
-    data: $form.serialize(),
-    dataType: "json",
-    headers: { "Accept": "application/json" }
-  })
-  .done(function () {
-    $status.text(`Thanks, ${name} — your message has been sent.`);
-    $form[0].reset();
-  })
-  .fail(function (jqXHR) {
-    const errMsg = jqXHR.responseJSON && jqXHR.responseJSON.errors
-      ? jqXHR.responseJSON.errors.map(e => e.message).join(", ")
-      : "Something went wrong — please try again.";
-    $status.text(errMsg);
+    $.ajax({
+      url: $form.attr("action"),
+      method: "POST",
+      data: $form.serialize(),
+      dataType: "json",
+      headers: { "Accept": "application/json" }
+    })
+      .done(function () {
+        $status.text(`Thanks, ${name}! Your message has been sent.`);
+        $form[0].reset();
+      })
+      .fail(function (jqXHR) {
+        const errMsg = jqXHR.responseJSON && jqXHR.responseJSON.errors
+          ? jqXHR.responseJSON.errors.map(e => e.message).join(", ")
+          : "Something went wrong. Please try again.";
+        $status.text(errMsg);
+      });
   });
-});
 
-  /* ---------- SUBTLE TILT ON FREELANCE MEDIA ---------- */
-  $("[data-tilt]").on("mousemove", function (e) {
-    const rect = this.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    $(this).css("transform", `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`);
-  }).on("mouseleave", function () {
-    $(this).css("transform", "perspective(600px) rotateY(0) rotateX(0)");
-  });
-  
-  // ---- Update copyright year automatically ----
-  $('#year').text(new Date().getFullYear());
+  /* ---------- COPYRIGHT YEAR ---------- */
+  $("#year").text(new Date().getFullYear());
 
 });
-
-
-
-

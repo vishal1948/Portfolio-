@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vishal Namdev Salunkhe — Résumé</title>
+<!-- Source of assets/Resume.pdf. Rebuild: open in Chrome > Print > Save as PDF (A4, default margins, background graphics on). -->
+<style>
+  @page { size: A4; margin: 14mm 16mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2421;
+    font-size: 9.6pt;
+    line-height: 1.42;
+  }
+  .page { padding: 0; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid #4a7c6f;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 21pt; margin: 0; letter-spacing: -0.3px; line-height: 1.1; white-space: nowrap; }
+  .newpage { break-before: page; margin-top: 0; }
+  .role { color: #4a7c6f; font-weight: 600; font-size: 10.5pt; margin-top: 3px; }
+  .contact { text-align: right; font-size: 8.6pt; line-height: 1.5; color: #444; }
+  .contact a { color: #444; text-decoration: none; }
+  .contact b { color: #b07a26; }
+  h2 {
+    font-size: 9.6pt;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #4a7c6f;
+    margin: 13px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #d9e2de;
+  }
+  p { margin: 0 0 4px; }
+  .item { margin-bottom: 8px; break-inside: avoid; }
+  .item__head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .item__title { font-weight: 700; font-size: 10.2pt; }
+  .item__title span { font-weight: 400; color: #555; }
+  .item__meta { font-size: 8.4pt; color: #666; white-space: nowrap; }
+  .stack { font-size: 8.4pt; color: #4a7c6f; margin: 1px 0 3px; }
+  .links { font-size: 8.4pt; color: #666; margin-top: 2px; }
+  .links a { color: #b07a26; text-decoration: none; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin-bottom: 1.5px; }
+  .skills { display: grid; grid-template-columns: 128px 1fr; gap: 2px 10px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Vishal Namdev Salunkhe</h1>
+      <div class="role">Full-Stack &amp; Desktop Application Developer</div>
+    </div>
+    <div class="contact">
+      Kolhapur, Maharashtra · 8698271948<br>
+      <a href="mailto:salunkhevishal1948@gmail.com">salunkhevishal1948@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/vishal-salunkhe-6aa006210">linkedin.com/in/vishal-salunkhe-6aa006210</a><br>
+      <a href="https://github.com/vishal1948">github.com/vishal1948</a><br>
+      <b>Portfolio &amp; live demos:</b> <a href="https://vishal1948.github.io/Portfolio-/">vishal1948.github.io/Portfolio-</a>
+    </div>
+  </header>
+
+  <h2>Profile</h2>
+  <p>BCA graduate and freelance developer who builds and ships complete software for local businesses: two offline-first
+  Windows applications (a dental lab management system and a retail billing and inventory system), plus client websites
+  running on Node.js and PostgreSQL. Comfortable owning a product end to end, from database design and business rules to
+  installers, automatic updates and deployment. Seeking a full-stack developer role; open to freelance work.</p>
+
+  <h2>Technical Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>JavaScript (ES6+, ES Modules), SQL, Python, Java, C#</dd>
+    <dt>Frontend</dt><dd>HTML5, CSS3, jQuery, Bootstrap 5, responsive design</dd>
+    <dt>Backend</dt><dd>Node.js, Express, EJS, REST APIs, sessions and authentication (bcrypt), Helmet</dd>
+    <dt>Desktop</dt><dd>Electron, electron-builder, electron-updater, PDF / QR / print generation</dd>
+    <dt>Databases</dt><dd>PostgreSQL (Neon), SQLite (better-sqlite3), sql.js (WebAssembly), MySQL, schema migrations</dd>
+    <dt>Tools &amp; DevOps</dt><dd>Git, GitHub, GitHub Actions (CI and releases), GitHub Pages, Render, Railway, Cloudinary</dd>
+  </dl>
+
+  <h2>Software Products</h2>
+
+  <div class="item">
+    <div class="item__head">
+      <div class="item__title">Delta Labs <span>— dental lab case register &amp; billing (Windows desktop app)</span></div>
+      <div class="item__meta">v1.0.1 · 2026</div>
+    </div>
+    <div class="stack">Electron · SQLite · Node.js · jQuery · Bootstrap 5 · sql.js / WebAssembly · GitHub Actions</div>
+    <ul>
+      <li>Designed and built a fully offline system for dental labs covering the whole workflow: case register, production
+        board, delivery challans, GST invoices, payments, doctor ledgers, remakes and warranty, and reports.</li>
+      <li>Built a Palmer-notation tooth chart, per-doctor rate cards with rates frozen on each case, and a drag-and-drop production
+        board with QR job slips and barcode-scanner support.</li>
+      <li>Generated password-protected PDF challans and invoices with a UPI scan-to-pay QR, and shared them to the doctor on WhatsApp.</li>
+      <li>Added role-based permissions enforced on every server call, plus licensing (trial, activation, one PC per key) and a
+        signed remote-control channel with a vendor dashboard.</li>
+      <li>Automated releases: a version tag runs the tests, builds the installer and publishes it. Installed apps update themselves
+        after taking a database backup. Also published a browser demo that runs the real business logic on SQLite/WebAssembly.</li>
+    </ul>
+    <div class="links">Live demo: <a href="https://vishal1948.github.io/delta-labs-demo/">vishal1948.github.io/delta-labs-demo</a></div>
+  </div>
+
+  <div class="item">
+    <div class="item__head">
+      <div class="item__title">Stock Galaxy <span>— retail billing &amp; inventory (Windows desktop app)</span></div>
+      <div class="item__meta">v1.6.4 · 2026</div>
+    </div>
+    <div class="stack">Electron · SQLite · Node.js · Vanilla JS · electron-updater · sql.js / WebAssembly</div>
+    <ul>
+      <li>Built offline point-of-sale billing for shops with barcode scanning, Stock In, stock adjustments, product categories
+        and printed barcode sticker sheets (48 per A4).</li>
+      <li>Implemented GST billing (CGST/SGST/IGST) with a GSTR-1 report, 30+ Indian payment modes with split payments,
+        udhaar (pay later) with limits and receipts, and exchanges.</li>
+      <li>Built sales, stock and salesman reports with automatic Excel exports, daily backups with a Google Drive copy, and
+        PDF bills sent on WhatsApp.</li>
+      <li>Shipped regular releases through GitHub with automatic updates, and added a trial, activation and remote lock that
+        keep the app working offline.</li>
+    </ul>
+    <div class="links">Live demo: <a href="https://vishal1948.github.io/stock-galaxy-demo/">vishal1948.github.io/stock-galaxy-demo</a></div>
+  </div>
+
+  <h2 class="newpage">Freelance Client Work</h2>
+
+  <div class="item">
+    <div class="item__head">
+      <div class="item__title">Aman's Studio <span>— full-stack storefront for a terracotta artist</span></div>
+      <div class="item__meta">2026</div>
+    </div>
+    <div class="stack">Node.js · Express · EJS · PostgreSQL (Neon) · Cloudinary · Render</div>
+    <ul>
+      <li>Built a product catalogue driven by the database, with Cloudinary image uploads, an admin login secured with bcrypt,
+        and soft-delete product management.</li>
+      <li>Designed a key-value <i>site_settings</i> table so the owner can change site content without touching code; added a
+        spam-protected contact form.</li>
+    </ul>
+    <div class="links"><a href="https://dynamicamanstudio.onrender.com/">dynamicamanstudio.onrender.com</a></div>
+  </div>
+
+  <div class="item">
+    <div class="item__head">
+      <div class="item__title">Swapnil Raut, CA <span>— professional portfolio website</span></div>
+      <div class="item__meta">2026</div>
+    </div>
+    <ul>
+      <li>Refactored a single-file draft into clean HTML/CSS/JS, added résumé downloads and contact links, and deployed it on
+        GitHub Pages with a custom DNS setup.</li>
+    </ul>
+    <div class="links"><a href="https://vishal1948.github.io/SwapnilRaut/">vishal1948.github.io/SwapnilRaut</a></div>
+  </div>
+
+  <h2>Other Projects</h2>
+
+  <div class="item">
+    <div class="item__head">
+      <div class="item__title">3-2-1 Challenge <span>— goal tracker web app (capstone)</span></div>
+      <div class="item__meta">Express · EJS · PostgreSQL · Render</div>
+    </div>
+    <p>Daily, weekly and monthly goal tracker with user accounts, Postgres-backed sessions and history; deployed on Render with Neon.</p>
+  </div>
+
+  <div class="item">
+    <div class="item__head">
+      <div class="item__title">Web-Based Management System <span>— Sadhale's Food and Agro</span></div>
+      <div class="item__meta">HTML · CSS · Bootstrap</div>
+    </div>
+    <p>Web application with a customer-facing product catalogue and an admin control panel for managing product data.</p>
+  </div>
+
+  <div class="item">
+    <div class="item__head">
+      <div class="item__title">Personal Portfolio</div>
+      <div class="item__meta">HTML · CSS · jQuery</div>
+    </div>
+    <p>Responsive portfolio with an in-page live-demo viewer for my apps, screenshot previews, and a Formspree contact form.</p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item__title">Bachelor of Computer Applications (BCA)</div>
+        <p>DRK College of Commerce, Kolhapur · 2026</p>
+      </div>
+      <div class="item">
+        <div class="item__title">Higher Secondary Certificate (HSC)</div>
+        <p>Night College, Kolhapur · 2020</p>
+      </div>
+    </div>
+    <div>
+      <h2>Training &amp; Certifications</h2>
+      <ul>
+        <li>On-the-job training with Code Wonders (certified).</li>
+        <li>Certificates in extracurricular activities.</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
